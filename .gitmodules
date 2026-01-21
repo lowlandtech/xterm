@@ -1,0 +1,3 @@
+[submodule "samples/xtermblazor"]
+	path = samples/xtermblazor
+	url = git@github.com:BattlefieldDuck/XtermBlazor.git

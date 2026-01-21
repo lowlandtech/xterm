@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/app/LowlandTech.Sample.csproj" />
+    <Project Path="src/lib/LowlandTech.Components.Xterm.csproj" />
+    <Project Path="src/test/LowlandTech.Components.Xterm.Tests.csproj" />
+  </Folder>
+</Solution>
