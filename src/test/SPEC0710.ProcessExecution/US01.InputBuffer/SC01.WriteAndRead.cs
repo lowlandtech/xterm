@@ -8,12 +8,12 @@ namespace LowlandTech.Components.Xterm.Tests.SPEC0710.ProcessExecution.US01.Inpu
 [Trait(Spec.SC, "01")]
 public class SC01_WriteAndRead : Scenario
 {
-    private InputBuffer _buffer = null!;
+    private Services.InputBuffer _buffer = null!;
     private CliWrap.PipeSource _pipeSource = null!;
 
     protected override void Given()
     {
-        _buffer = new InputBuffer();
+        _buffer = new Services.InputBuffer();
     }
 
     protected override void When()

@@ -1,0 +1,5 @@
+@page "/story/{storyType}/{storyName}"
+@namespace LowlandTech.Sample.Components.Pages
+@using LowlandTech.Components.Xterm.Stories
+
+<StoryViewer StoryType="context.RouteValues["storyType"]?.ToString()" StoryName="context.RouteValues["storyName"]?.ToString()" />

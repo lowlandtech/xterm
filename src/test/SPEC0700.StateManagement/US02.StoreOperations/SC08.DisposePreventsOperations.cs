@@ -20,6 +20,7 @@ public class SC08_DisposePreventsOperations : Scenario
     [Trait(Spec.UAC, "13")]
     public void UAC13_DispatchShouldThrowObjectDisposedException()
     {
+        ArrangeAndAct();
         var act = () => _disposedStore.Dispatch(new TerminalAction.Start("pwsh"));
         act.Should().Throw<ObjectDisposedException>();
     }
@@ -28,6 +29,7 @@ public class SC08_DisposePreventsOperations : Scenario
     [Trait(Spec.UAC, "14")]
     public void UAC14_SubscribeShouldThrowObjectDisposedException()
     {
+        ArrangeAndAct();
         var act = () => _disposedStore.Subscribe(_ => { });
         act.Should().Throw<ObjectDisposedException>();
     }

@@ -1,4 +1,3 @@
-using Bunit;
 using FluentAssertions;
 using LowlandTech.Components.Xterm.Components;
 using LowlandTech.Components.Xterm.State;
@@ -8,7 +7,7 @@ namespace LowlandTech.Components.Xterm.Tests.SPEC0720.TerminalComponent.US01.Com
 [Trait(Spec.SPEC, "0720")]
 [Trait(Spec.US, "01")]
 [Trait(Spec.SC, "05")]
-public class SC05_StoreDispatchesActions : TestContext
+public class SC05_StoreDispatchesActions : Scenario
 {
     private InteractiveTerminal _component = null!;
     private readonly List<TerminalState> _stateChanges = [];

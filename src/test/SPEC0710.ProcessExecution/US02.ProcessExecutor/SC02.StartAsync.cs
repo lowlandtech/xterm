@@ -8,17 +8,33 @@ namespace LowlandTech.Components.Xterm.Tests.SPEC0710.ProcessExecution.US02.Proc
 [Trait(Spec.SC, "02")]
 public class SC02_StartAsync : Scenario
 {
-    private ProcessExecutor _executor = null!;
+    private Services.ProcessExecutor _executor = null!;
+    private int? _capturedProcessId;
 
     protected override void Given()
     {
-        _executor = new ProcessExecutor();
+        _executor = new Services.ProcessExecutor();
         _executor.IsRunning.Should().BeFalse();
+        _executor.ProcessStarted += pid => _capturedProcessId = pid;
     }
 
     protected override async Task WhenAsync()
     {
-        await _executor.StartAsync("cmd", cancellationToken: new CancellationTokenSource(100).Token);
+        var cts = new CancellationTokenSource(5000);
+        await _executor.StartAsync("cmd", cancellationToken: cts.Token);
+        
+        await Task.Run(async () =>
+        {
+            var spinWait = new SpinWait();
+            while (_capturedProcessId == null && !cts.Token.IsCancellationRequested)
+            {
+                spinWait.SpinOnce();
+                if (spinWait.Count % 1000 == 0)
+                {
+                    await Task.Delay(10, cts.Token);
+                }
+            }
+        }, cts.Token);
     }
 
     [Fact(DisplayName = "Then the process should start")]
@@ -41,6 +57,7 @@ public class SC02_StartAsync : Scenario
     public async Task UAC05_ProcessIdShouldNotBeNull()
     {
         await ArrangeAndActAsync();
+        _capturedProcessId.Should().NotBeNull();
         _executor.ProcessId.Should().NotBeNull();
     }
 

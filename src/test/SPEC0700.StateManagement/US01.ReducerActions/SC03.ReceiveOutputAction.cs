@@ -13,7 +13,7 @@ public class SC03_ReceiveOutputAction : Scenario
 
     protected override void Given()
     {
-        _initialState = TerminalState.Initial with { OutputBuffer = "Hello " };
+        _initialState = TerminalState.Initial with { IsRunning = true, OutputBuffer = "Hello " };
         _initialState.IsRunning.Should().BeTrue();
         _initialState.OutputBuffer.Should().Be("Hello ");
     }

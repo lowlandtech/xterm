@@ -6,6 +6,7 @@
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/app/LowlandTech.Sample.csproj" />
+    <Project Path="src/e2e/LowlandTech.Xterm.E2ETests.csproj" />
     <Project Path="src/lib/LowlandTech.Components.Xterm.csproj" />
     <Project Path="src/test/LowlandTech.Components.Xterm.Tests.csproj" />
   </Folder>

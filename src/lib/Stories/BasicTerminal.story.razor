@@ -1,0 +1,38 @@
+@using LowlandTech.Components.Xterm.Components
+
+@attribute [Story("Terminal/Basic Usage")]
+
+<div class="story-demo">
+    <h3>Default Terminal</h3>
+    <p>Interactive terminal with auto-start enabled using PowerShell.</p>
+    <div style="height: 400px; width: 100%;">
+        <InteractiveTerminal Shell="pwsh" AutoStart="true" />
+    </div>
+</div>
+
+<div class="story-demo">
+    <h3>Custom Size</h3>
+    <p>Terminal with custom font size and dimensions.</p>
+    <div style="height: 500px; width: 100%;">
+        <InteractiveTerminal Shell="pwsh" FontSize="16" Height="500px" />
+    </div>
+</div>
+
+<div class="story-demo">
+    <h3>Theme Variants</h3>
+    <p>Try different terminal themes.</p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div>
+            <h4>Dark</h4>
+            <div style="height: 300px;">
+                <InteractiveTerminal Shell="pwsh" Theme="TerminalThemes.Dark" />
+            </div>
+        </div>
+        <div>
+            <h4>Light</h4>
+            <div style="height: 300px;">
+                <InteractiveTerminal Shell="pwsh" Theme="TerminalThemes.Light" />
+            </div>
+        </div>
+    </div>
+</div>

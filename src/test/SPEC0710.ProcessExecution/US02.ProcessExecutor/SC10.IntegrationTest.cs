@@ -8,12 +8,12 @@ namespace LowlandTech.Components.Xterm.Tests.SPEC0710.ProcessExecution.US02.Proc
 [Trait(Spec.SC, "10")]
 public class SC10_IntegrationTest : Scenario
 {
-    private ProcessExecutor _executor = null!;
+    private Services.ProcessExecutor _executor = null!;
     private readonly TaskCompletionSource<int> _processStarted = new();
 
     protected override void Given()
     {
-        _executor = new ProcessExecutor();
+        _executor = new Services.ProcessExecutor();
         _executor.ProcessStarted += pid => _processStarted.TrySetResult(pid);
     }
 

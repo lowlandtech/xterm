@@ -8,11 +8,11 @@ namespace LowlandTech.Components.Xterm.Tests.SPEC0710.ProcessExecution.US01.Inpu
 [Trait(Spec.SC, "03")]
 public class SC03_MultipleWrites : Scenario
 {
-    private InputBuffer _buffer = null!;
+    private Services.InputBuffer _buffer = null!;
 
     protected override void Given()
     {
-        _buffer = new InputBuffer();
+        _buffer = new Services.InputBuffer();
     }
 
     protected override void When()

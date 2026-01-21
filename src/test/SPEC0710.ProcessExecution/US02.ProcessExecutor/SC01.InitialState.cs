@@ -8,17 +8,18 @@ namespace LowlandTech.Components.Xterm.Tests.SPEC0710.ProcessExecution.US02.Proc
 [Trait(Spec.SC, "01")]
 public class SC01_InitialState : Scenario
 {
-    private ProcessExecutor _executor = null!;
+    private Services.ProcessExecutor _executor = null!;
 
     protected override void Given()
     {
-        _executor = new ProcessExecutor();
+        _executor = new Services.ProcessExecutor();
     }
 
     [Fact(DisplayName = "Then IsRunning should be false")]
     [Trait(Spec.UAC, "01")]
     public void UAC01_IsRunningShouldBeFalse()
     {
+        ArrangeAndAct();
         _executor.IsRunning.Should().BeFalse();
     }
 
@@ -26,6 +27,7 @@ public class SC01_InitialState : Scenario
     [Trait(Spec.UAC, "02")]
     public void UAC02_ProcessIdShouldBeNull()
     {
+        ArrangeAndAct();
         _executor.ProcessId.Should().BeNull();
     }
 

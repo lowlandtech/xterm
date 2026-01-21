@@ -8,11 +8,11 @@ namespace LowlandTech.Components.Xterm.Tests.SPEC0710.ProcessExecution.US02.Proc
 [Trait(Spec.SC, "03")]
 public class SC03_StartAsyncThrowsWhenAlreadyRunning : Scenario
 {
-    private ProcessExecutor _executor = null!;
+    private Services.ProcessExecutor _executor = null!;
 
     protected override async Task GivenAsync()
     {
-        _executor = new ProcessExecutor();
+        _executor = new Services.ProcessExecutor();
         await _executor.StartAsync("cmd", cancellationToken: new CancellationTokenSource(100).Token);
         _executor.IsRunning.Should().BeTrue();
     }

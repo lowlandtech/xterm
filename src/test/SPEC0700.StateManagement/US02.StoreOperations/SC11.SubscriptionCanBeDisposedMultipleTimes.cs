@@ -19,6 +19,7 @@ public class SC11_SubscriptionCanBeDisposedMultipleTimes : Scenario
     [Trait(Spec.UAC, "18")]
     public void UAC18_NoExceptionShouldBeThrown()
     {
+        ArrangeAndAct();
         var act = () =>
         {
             _subscription!.Dispose();

@@ -8,12 +8,12 @@ namespace LowlandTech.Components.Xterm.Tests.SPEC0710.ProcessExecution.US01.Inpu
 [Trait(Spec.SC, "06")]
 public class SC06_WriteIsThreadSafe : Scenario
 {
-    private InputBuffer _buffer = null!;
+    private Services.InputBuffer _buffer = null!;
     private readonly List<Exception> _exceptions = [];
 
     protected override void Given()
     {
-        _buffer = new InputBuffer();
+        _buffer = new Services.InputBuffer();
     }
 
     protected override void When()

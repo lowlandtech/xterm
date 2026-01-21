@@ -1,0 +1,41 @@
+@inject NavigationManager NavigationManager
+
+<div class="story-list">
+    <div class="story-list-header">
+        <h1>LowlandTech.Xterm Stories</h1>
+        <p>Interactive component documentation and examples</p>
+    </div>
+    <div class="story-groups">
+        @foreach (var group in GroupedStories)
+        {
+            <div class="story-group">
+                <h3 class="group-title">@group.Key</h3>
+                <ul class="story-items">
+                    @foreach (var story in group)
+                    {
+                        <li class="story-item">
+                            <a class="story-link" href="@GetStoryUrl(story)">
+                                @story.Title
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private ILookup<string, StoryInfo> GroupedStories = default!;
+
+    protected override void OnInitialized()
+    {
+        var stories = StoryRegistry.Stories.ToList();
+        GroupedStories = stories.ToLookup(s => s.ComponentName);
+    }
+
+    private string GetStoryUrl(StoryInfo story)
+    {
+        return $"/story/{story.ComponentName}/{story.Title}";
+    }
+}

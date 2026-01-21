@@ -19,6 +19,7 @@ public class SC05_StopAsyncDoesNotThrowWhenNotRunning : Scenario
     [Trait(Spec.UAC, "10")]
     public async Task UAC10_ShouldNotThrow()
     {
+        ArrangeAndAct();
         var act = async () => await _executor.StopAsync();
         await act.Should().NotThrowAsync();
     }

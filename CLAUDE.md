@@ -42,7 +42,7 @@ src/lib/                          # Component Library
 └── wwwroot/js/
     └── terminalInterop.js             # xterm.js ES module
 
-src/app/                          # BlazingStory Sample App
+src/app/                          # BlazingStory Sample App (Blazor Server)
 ├── Components/
 │   ├── App.razor                      # BlazingStoryApp host
 │   └── Pages/
@@ -56,7 +56,16 @@ src/app/                          # BlazingStory Sample App
 └── wwwroot/
     └── app.css                        # shadcn/ui variables
 
-src/test/                         # Test Project
+src/e2e/                          # E2E Test Project (Playwright + WebApplicationFactory)
+├── Infrastructure/
+│   ├── BlazorWebApplicationFactory.cs  # Custom factory using Kestrel
+│   ├── PlaywrightFixture.cs           # Shared Playwright browser fixture
+│   └── E2EScenario.cs                 # Base class for E2E tests
+├── SPEC0001.HomePage/                 # Home page E2E tests
+├── SPEC0002.InteractiveTerminal/      # Terminal E2E tests
+└── Spec.cs                            # Trait constants for traceability
+
+src/test/                         # Unit Test Project
 ├── State/
 │   ├── TerminalReducerTests.cs
 │   └── TerminalStoreTests.cs
@@ -92,6 +101,9 @@ dotnet test src/test/LowlandTech.Components.Xterm.Tests.csproj --filter "FullyQu
 
 # Run sample application (BlazingStory)
 dotnet run --project src/app/LowlandTech.Sample.csproj
+
+# Run E2E tests
+dotnet test src/e2e/LowlandTech.Xterm.E2ETests.csproj
 ```
 
 ## Architecture
@@ -167,17 +179,78 @@ xterm.js is loaded from CDN at runtime:
 
 ## Testing
 
+### Unit Tests (src/test)
+
 - **Framework**: xUnit with `xunit.runner.visualstudio`
 - **Assertions**: FluentAssertions
 - **Component Testing**: bUnit
 - **Coverage**: coverlet.collector
 
-### Test Categories
+#### Test Categories
 
 - `State/` - Redux state management tests (reducer, store)
 - `Services/` - Process executor and input buffer tests
 - `Components/` - bUnit component tests
 - `Mocks/` - Test doubles for interfaces
+
+### E2E Tests (src/e2e)
+
+- **Framework**: xUnit
+- **Browser Automation**: Playwright
+- **Test Server**: WebApplicationFactory with Kestrel
+- **Pattern**: Given-When-Then (GWT) for readable tests
+
+#### Architecture
+
+The E2E tests use a custom `BlazorWebApplicationFactory` that:
+
+1. Starts the Blazor Server application with Kestrel (not TestServer)
+2. Binds to a dynamically assigned port
+3. Provides the base URL for Playwright to connect to
+4. Follows the pattern from [Daniel Donbavand's guide](https://danieldonbavand.com/2022/06/13/using-playwright-with-the-webapplicationfactory-to-test-a-blazor-application/)
+
+#### Test Structure
+
+```
+SPEC####.[Feature]/
+└── US##.[UserStory]/
+    ├── US##.[UserStory].feature    # BDD-style scenario description
+    └── SC##.[Scenario].cs          # Scenario implementation with xUnit
+```
+
+#### Writing E2E Tests
+
+Inherit from `E2EScenario` and implement the GWT pattern:
+
+```csharp
+public class MyE2ETest : E2EScenario, IClassFixture<PlaywrightFixture>
+{
+    public MyE2ETest(PlaywrightFixture fixture) : base(fixture) { }
+
+    // Setup preconditions
+    protected override Task GivenAsync() => NavigateToAsync("/");
+
+    // Execute action
+    protected override Task WhenAsync() => WaitForBlazorAsync();
+
+    [Fact]
+    public async Task Then_ElementExists()
+    {
+        await ArrangeAndActAsync();
+        var element = await Page.QuerySelectorAsync(".my-selector");
+        Assert.NotNull(element);
+    }
+}
+```
+
+#### Setup Requirements
+
+Before running E2E tests, install Playwright browsers:
+
+```sh
+cd src/e2e
+dotnet playwright install chromium
+```
 
 ## Dependencies
 
@@ -191,6 +264,11 @@ xterm.js is loaded from CDN at runtime:
 ### Test Project (src/test)
 - `bunit` - Blazor component testing
 - `FluentAssertions` - Fluent assertion library
+- `xunit` - Test framework
+
+### E2E Test Project (src/e2e)
+- `Microsoft.Playwright` - Browser automation
+- `Microsoft.AspNetCore.Mvc.Testing` - WebApplicationFactory for test hosting
 - `xunit` - Test framework
 
 ## CSS Variables

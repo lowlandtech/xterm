@@ -12,11 +12,6 @@ public class SC03_IsRunningReflectsStoreState : TestContext
 {
     private InteractiveTerminal _component = null!;
 
-    protected override void Given()
-    {
-        _component = new InteractiveTerminal();
-    }
-
     [Fact(DisplayName = "Then IsRunning should be false initially")]
     [Trait(Spec.UAC, "08")]
     public void UAC08_IsRunningShouldBeFalseInitially()

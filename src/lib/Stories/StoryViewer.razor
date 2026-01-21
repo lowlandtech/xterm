@@ -1,0 +1,47 @@
+@using Microsoft.AspNetCore.Components.Web
+@inject NavigationManager NavigationManager
+@inject IServiceProvider ServiceProvider
+
+<div class="story-viewer">
+    <div class="story-header">
+        <button class="story-back" @onclick="GoBack">← Back to Stories</button>
+        <h2 class="story-title">@CurrentStory?.ComponentName / @CurrentStory?.Title</h2>
+    </div>
+    <div class="story-content">
+        @if (CurrentStory != null && ComponentType != null)
+        {
+            <DynamicComponent Type="ComponentType" Parameters="ComponentParameters" />
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public string? StoryType { get; set; }
+
+    [Parameter]
+    public string? StoryName { get; set; }
+
+    private StoryInfo? CurrentStory { get; set; }
+    private Type? ComponentType { get; set; }
+    private Dictionary<string, object>? ComponentParameters { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (!string.IsNullOrEmpty(StoryType) && !string.IsNullOrEmpty(StoryName))
+        {
+            var story = StoryRegistry.FindStory(StoryType!, StoryName!);
+            if (story != null)
+            {
+                CurrentStory = story;
+                ComponentType = story.StoryType;
+                ComponentParameters = new Dictionary<string, object>();
+            }
+        }
+    }
+
+    private void GoBack()
+    {
+        NavigationManager.NavigateTo("/stories");
+    }
+}

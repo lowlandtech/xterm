@@ -24,7 +24,8 @@ public static class TerminalReducer
 
         TerminalAction.Stop => state with
         {
-            IsRunning = false
+            IsRunning = false,
+            ProcessId = null
         },
 
         TerminalAction.SendInput => state, // Input handling is side-effect, no state change

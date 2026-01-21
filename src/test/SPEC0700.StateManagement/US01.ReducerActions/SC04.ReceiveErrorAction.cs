@@ -13,7 +13,7 @@ public class SC04_ReceiveErrorAction : Scenario
 
     protected override void Given()
     {
-        _initialState = TerminalState.Initial with { ErrorBuffer = "Error: " };
+        _initialState = TerminalState.Initial with { IsRunning = true, ErrorBuffer = "Error: " };
         _initialState.IsRunning.Should().BeTrue();
         _initialState.ErrorBuffer.Should().Be("Error: ");
     }

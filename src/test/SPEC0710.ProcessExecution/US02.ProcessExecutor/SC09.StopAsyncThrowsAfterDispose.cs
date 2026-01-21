@@ -8,11 +8,11 @@ namespace LowlandTech.Components.Xterm.Tests.SPEC0710.ProcessExecution.US02.Proc
 [Trait(Spec.SC, "09")]
 public class SC09_StopAsyncThrowsAfterDispose : Scenario
 {
-    private ProcessExecutor _executor = null!;
+    private Services.ProcessExecutor _executor = null!;
 
     protected override async Task GivenAsync()
     {
-        _executor = new ProcessExecutor();
+        _executor = new Services.ProcessExecutor();
         await _executor.DisposeAsync();
     }
 
@@ -20,6 +20,7 @@ public class SC09_StopAsyncThrowsAfterDispose : Scenario
     [Trait(Spec.UAC, "14")]
     public async Task UAC14_ShouldThrowObjectDisposedException()
     {
+        await ArrangeAndActAsync();
         var act = async () => await _executor.StopAsync();
         await act.Should().ThrowAsync<ObjectDisposedException>();
     }

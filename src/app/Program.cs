@@ -1,27 +1,22 @@
-using BlazingStory.Components;
-using LowlandTech.Sample.Components.Pages;
+using LowlandTech.Sample.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddRazorComponents()
-    .AddInteractiveServerComponents();
+builder.Services.AddServerSideBlazor();
+builder.Services.AddRazorPages();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Error", createScopeForErrors: true);
+    app.UseExceptionHandler("/Error");
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
-app.MapStaticAssets();
+app.UseStaticFiles();
 app.UseRouting();
-app.UseAntiforgery();
 
-app.MapRazorComponents<BlazingStoryServerComponent<IndexPage, IFramePage>>()
-    .AddInteractiveServerRenderMode();
+app.MapBlazorHub();
 
 app.Run();

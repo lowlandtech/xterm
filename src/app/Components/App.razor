@@ -1,11 +1,25 @@
-@using BlazingStory.Components
+@using LowlandTech.Components.Xterm.Stories
 @using System.Reflection
+@inject NavigationManager Navigation
 
-<BlazingStoryApp Assemblies="Assemblies" Title="LowlandTech.Xterm" />
+<Router AppAssembly="typeof(Program).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="routeData" DefaultLayout="typeof(StoryLayout)" />
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+</Router>
 
 @code {
-    private static IEnumerable<Assembly> Assemblies { get; } = [
-        typeof(App).Assembly,
-        typeof(LowlandTech.Components.Xterm.Components.InteractiveTerminal).Assembly
-    ];
+    protected override void OnInitialized()
+    {
+        StoryRegistry.RegisterAssembly(typeof(Program).Assembly);
+        StoryRegistry.RegisterAssembly(typeof(LowlandTech.Components.Xterm.Components.InteractiveTerminal).Assembly);
+        
+        if (Navigation.Uri.Equals("/") || Navigation.Uri.EndsWith("/index"))
+        {
+            Navigation.NavigateTo("/stories");
+        }
+    }
+}
+    }
 }

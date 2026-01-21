@@ -8,17 +8,18 @@ namespace LowlandTech.Components.Xterm.Tests.SPEC0710.ProcessExecution.US02.Proc
 [Trait(Spec.SC, "06")]
 public class SC06_DisposeAsyncCanBeCalledMultipleTimes : Scenario
 {
-    private ProcessExecutor _executor = null!;
+    private Services.ProcessExecutor _executor = null!;
 
     protected override void Given()
     {
-        _executor = new ProcessExecutor();
+        _executor = new Services.ProcessExecutor();
     }
 
     [Fact(DisplayName = "Then no exception should be thrown")]
     [Trait(Spec.UAC, "11")]
     public async Task UAC11_ShouldNotThrow()
     {
+        ArrangeAndAct();
         var act = async () =>
         {
             await _executor.DisposeAsync();
