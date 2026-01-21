@@ -1,0 +1,172 @@
+@attribute [Stories("Terminal/Demos")]
+
+<Stories TComponent="InteractiveTerminal">
+    <Story Name="Multi-Tiered Solution Creator">
+        <Description>
+            Demonstration of creating a multi-tiered .NET solution using dotnet CLI commands.
+            Shows real-time stdout/stderr output and accepts stdin input for project names.
+        </Description>
+        <Arguments>
+            <Arg For="c => c.Shell" Value='"dotnet"' />
+            <Arg For="c => c.AutoStart" Value="false" />
+            <Arg For="c => c.Height" Value='"600px"' />
+        </Arguments>
+        <Template>
+            @{
+                InteractiveTerminal? terminal = null;
+                string? apiProjectName = "MyApp.Api";
+                string? coreProjectName = "MyApp.Core";
+                string? infrastructureProjectName = "MyApp.Infrastructure";
+                string? testProjectName = "MyApp.Tests";
+                bool showPresets = true;
+            }
+
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                @if (showPresets)
+                {
+                    <div style="background: #f5f5f5; padding: 1rem; border-radius: 8px; border: 1px solid #ddd;">
+                        <h3 style="margin: 0 0 1rem 0; color: #333;">Presets</h3>
+                        
+                        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <button style="padding: 0.5rem 1rem; background: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer;" 
+                                    @onclick="async () => { 
+                                        if (terminal != null) 
+                                        {
+                                            await terminal.WriteAsync($"mkdir MyApp && cd MyApp\n");
+                                            await terminal.WriteAsync($"dotnet new sln -n MyApp\n");
+                                        } 
+                                    }">
+                                Step 1: Create Solution
+                            </button>
+                            
+                            <button style="padding: 0.5rem 1rem; background: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer;" 
+                                    @onclick="async () => { 
+                                        if (terminal != null) 
+                                        {
+                                            await terminal.WriteAsync($"dotnet new webapi -n {apiProjectName}\n");
+                                        } 
+                                    }">
+                                Step 2: Add API
+                            </button>
+                            
+                            <button style="padding: 0.5rem 1rem; background: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer;" 
+                                    @onclick="async () => { 
+                                        if (terminal != null) 
+                                        {
+                                            await terminal.WriteAsync($"dotnet new classlib -n {coreProjectName}\n");
+                                        } 
+                                    }">
+                                Step 3: Add Core
+                            </button>
+                            
+                            <button style="padding: 0.5rem 1rem; background: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer;" 
+                                    @onclick="async () => { 
+                                        if (terminal != null) 
+                                        {
+                                            await terminal.WriteAsync($"dotnet new classlib -n {infrastructureProjectName}\n");
+                                        } 
+                                    }">
+                                Step 4: Add Infrastructure
+                            </button>
+                            
+                            <button style="padding: 0.5rem 1rem; background: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer;" 
+                                    @onclick="async () => { 
+                                        if (terminal != null) 
+                                        {
+                                            await terminal.WriteAsync($"dotnet new xunit -n {testProjectName}\n");
+                                        } 
+                                    }">
+                                Step 5: Add Tests
+                            </button>
+                            
+                            <button style="padding: 0.5rem 1rem; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;" 
+                                    @onclick="async () => { 
+                                        if (terminal != null) 
+                                        {
+                                            await terminal.WriteAsync($"dotnet sln add **/*.csproj\n");
+                                        } 
+                                    }">
+                                Step 6: Add Projects to Solution
+                            </button>
+                            
+                            <button style="padding: 0.5rem 1rem; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;" 
+                                    @onclick="async () => { 
+                                        if (terminal != null) 
+                                        {
+                                            await terminal.WriteAsync($"dotnet sln list\n");
+                                        } 
+                                    }">
+                                Step 7: List Solution
+                            </button>
+                        </div>
+                    </div>
+                }
+
+                <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                    <button style="padding: 0.5rem 1rem; background: #d32f2f; color: white; border: none; border-radius: 4px; cursor: pointer;" 
+                            @onclick="async () => { if (terminal != null) await terminal.StartAsync(); }">
+                        Start Shell
+                    </button>
+                    <button style="padding: 0.5rem 1rem; background: #d32f2f; color: white; border: none; border-radius: 4px; cursor: pointer;" 
+                            @onclick="async () => { if (terminal != null) await terminal.StopAsync(); }">
+                        Stop Shell
+                    </button>
+                    <button style="padding: 0.5rem 1rem; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer;" 
+                            @onclick="async () => { if (terminal != null) await terminal.ClearAsync(); }">
+                        Clear
+                    </button>
+                </div>
+
+                <div style="height: 600px; width: 100%; border: 1px solid #ddd; border-radius: 4px; overflow: hidden;">
+                    <InteractiveTerminal @ref="terminal" @attributes="context.Args" />
+                </div>
+            </div>
+        </Template>
+    </Story>
+
+    <Story Name="Quick Start Demo">
+        <Description>
+            One-click demo that automatically runs a simple 'echo' command to demonstrate terminal functionality.
+        </Description>
+        <Arguments>
+            <Arg For="c => c.Shell" Value='"pwsh"' />
+            <Arg For="c => c.AutoStart" Value="false" />
+        </Arguments>
+        <Template>
+            @{
+                InteractiveTerminal? terminal = null;
+            }
+
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div style="background: #e3f2fd; padding: 1rem; border-radius: 8px; color: white;">
+                    <h3 style="margin: 0 0 1rem 0;">Quick Demo</h3>
+                    <p style="margin: 0;">Click "Run Demo" to execute a simple echo command in the terminal.</p>
+                </div>
+
+                <div style="display: flex; gap: 0.5rem;">
+                    <button style="padding: 0.5rem 1rem; background: #6366f1; color: white; border: none; border-radius: 4px; cursor: pointer;" 
+                            @onclick="async () => { if (terminal != null) await terminal.StartAsync(); }">
+                        Start Shell
+                    </button>
+                    <button style="padding: 0.5rem 1rem; background: #6366f1; color: white; border: none; border-radius: 4px; cursor: pointer;" 
+                            @onclick="async () => { 
+                                if (terminal != null) 
+                                {
+                                    await terminal.WriteAsync("echo 'Hello from InteractiveTerminal!'\n");
+                                } 
+                            }">
+                        Run Demo Command
+                    </button>
+                    <button style="padding: 0.5rem 1rem; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer;" 
+                            @onclick="async () => { if (terminal != null) await terminal.StopAsync(); }">
+                        Stop Shell
+                    </button>
+                </div>
+
+                <div style="height: 400px; width: 100%; border: 1px solid #ddd; border-radius: 4px; overflow: hidden;">
+                    <InteractiveTerminal @ref="terminal" @attributes="context.Args" />
+                </div>
+            </div>
+        </Template>
+    </Story>
+</Stories>
