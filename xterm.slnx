@@ -1,4 +1,9 @@
 <Solution>
+  <Folder Name="/files/">
+    <File Path="docs/PRD-Terminal-Component.md" />
+    <File Path="nuget.config" />
+    <File Path="README.md" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/app/LowlandTech.Sample.csproj" />
     <Project Path="src/lib/LowlandTech.Components.Xterm.csproj" />

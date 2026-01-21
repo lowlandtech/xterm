@@ -1,0 +1,86 @@
+@attribute [Stories("Terminal/InteractiveTerminal")]
+
+<Stories TComponent="InteractiveTerminal">
+    <Story Name="Default">
+        <Description>
+            The default interactive terminal with auto-start enabled.
+            The terminal will automatically start a shell process when rendered.
+        </Description>
+        <Template>
+            <div style="height: 400px; width: 100%;">
+                <InteractiveTerminal @attributes="context.Args" />
+            </div>
+        </Template>
+    </Story>
+
+    <Story Name="PowerShell">
+        <Description>
+            Interactive terminal configured to use PowerShell.
+        </Description>
+        <Arguments>
+            <Arg For="c => c.Shell" Value='"pwsh"' />
+        </Arguments>
+        <Template>
+            <div style="height: 400px; width: 100%;">
+                <InteractiveTerminal @attributes="context.Args" />
+            </div>
+        </Template>
+    </Story>
+
+    <Story Name="CMD">
+        <Description>
+            Interactive terminal configured to use Windows Command Prompt.
+        </Description>
+        <Arguments>
+            <Arg For="c => c.Shell" Value='"cmd"' />
+        </Arguments>
+        <Template>
+            <div style="height: 400px; width: 100%;">
+                <InteractiveTerminal @attributes="context.Args" />
+            </div>
+        </Template>
+    </Story>
+
+    <Story Name="ManualStart">
+        <Description>
+            Terminal with auto-start disabled. Use the Start/Stop buttons to control the shell process.
+        </Description>
+        <Arguments>
+            <Arg For="c => c.AutoStart" Value="false" />
+        </Arguments>
+        <Template>
+            @{
+                InteractiveTerminal? terminal = null;
+            }
+            <div style="margin-bottom: 1rem; display: flex; gap: 0.5rem;">
+                <button style="padding: 0.5rem 1rem; background: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer;" @onclick="async () => { if (terminal != null) await terminal.StartAsync(); }">
+                    Start Shell
+                </button>
+                <button style="padding: 0.5rem 1rem; background: #666; color: white; border: none; border-radius: 4px; cursor: pointer;" @onclick="async () => { if (terminal != null) await terminal.StopAsync(); }">
+                    Stop Shell
+                </button>
+                <button style="padding: 0.5rem 1rem; background: transparent; color: #333; border: 1px solid #ccc; border-radius: 4px; cursor: pointer;" @onclick="async () => { if (terminal != null) await terminal.ClearAsync(); }">
+                    Clear
+                </button>
+            </div>
+            <div style="height: 400px; width: 100%;">
+                <InteractiveTerminal @ref="terminal" @attributes="context.Args" />
+            </div>
+        </Template>
+    </Story>
+
+    <Story Name="CustomSize">
+        <Description>
+            Terminal with custom font size and dimensions.
+        </Description>
+        <Arguments>
+            <Arg For="c => c.FontSize" Value="16" />
+            <Arg For="c => c.Height" Value='"500px"' />
+        </Arguments>
+        <Template>
+            <div style="height: 500px; width: 100%;">
+                <InteractiveTerminal @attributes="context.Args" />
+            </div>
+        </Template>
+    </Story>
+</Stories>

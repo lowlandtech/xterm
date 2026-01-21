@@ -1,0 +1,101 @@
+@attribute [Stories("Terminal/Advanced")]
+
+<Stories TComponent="InteractiveTerminal">
+    <Story Name="CursorStyles">
+        <Description>
+            Demonstrates different cursor styles available in the terminal.
+        </Description>
+        <Template>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                <div>
+                    <h4 style="margin: 0 0 0.5rem 0;">Block Cursor</h4>
+                    <div style="height: 250px;">
+                        <InteractiveTerminal CursorStyle="CursorStyle.Block" CursorBlink="true" />
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin: 0 0 0.5rem 0;">Underline Cursor</h4>
+                    <div style="height: 250px;">
+                        <InteractiveTerminal CursorStyle="CursorStyle.Underline" CursorBlink="true" />
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin: 0 0 0.5rem 0;">Bar Cursor</h4>
+                    <div style="height: 250px;">
+                        <InteractiveTerminal CursorStyle="CursorStyle.Bar" CursorBlink="true" />
+                    </div>
+                </div>
+            </div>
+        </Template>
+    </Story>
+
+    <Story Name="FontSizes">
+        <Description>
+            Demonstrates different font sizes for the terminal.
+        </Description>
+        <Template>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                <div>
+                    <h4 style="margin: 0 0 0.5rem 0;">Small (12px)</h4>
+                    <div style="height: 200px;">
+                        <InteractiveTerminal FontSize="12" />
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin: 0 0 0.5rem 0;">Default (14px)</h4>
+                    <div style="height: 200px;">
+                        <InteractiveTerminal FontSize="14" />
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin: 0 0 0.5rem 0;">Large (18px)</h4>
+                    <div style="height: 200px;">
+                        <InteractiveTerminal FontSize="18" />
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin: 0 0 0.5rem 0;">Extra Large (24px)</h4>
+                    <div style="height: 200px;">
+                        <InteractiveTerminal FontSize="24" />
+                    </div>
+                </div>
+            </div>
+        </Template>
+    </Story>
+
+    <Story Name="MultipleTerminals">
+        <Description>
+            Multiple terminal instances running simultaneously.
+        </Description>
+        <Template>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                <div>
+                    <h4 style="margin: 0 0 0.5rem 0;">Terminal 1 (PowerShell)</h4>
+                    <div style="height: 300px;">
+                        <InteractiveTerminal Shell="pwsh" Theme="TerminalThemes.Dark" />
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin: 0 0 0.5rem 0;">Terminal 2 (CMD)</h4>
+                    <div style="height: 300px;">
+                        <InteractiveTerminal Shell="cmd" Theme="TerminalThemes.Monokai" />
+                    </div>
+                </div>
+            </div>
+        </Template>
+    </Story>
+
+    <Story Name="CustomWorkingDirectory">
+        <Description>
+            Terminal started in a specific working directory.
+        </Description>
+        <Arguments>
+            <Arg For="c => c.WorkingDirectory" Value="@Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)" />
+        </Arguments>
+        <Template>
+            <div style="height: 400px; width: 100%;">
+                <InteractiveTerminal @attributes="context.Args" />
+            </div>
+        </Template>
+    </Story>
+</Stories>

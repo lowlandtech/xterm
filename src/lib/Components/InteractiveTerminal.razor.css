@@ -1,0 +1,57 @@
+.interactive-terminal {
+    display: flex;
+    flex-direction: column;
+    background: var(--terminal-bg, #1e1e1e);
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.interactive-terminal ::deep .xterm {
+    padding: 0.5rem;
+}
+
+.interactive-terminal ::deep .xterm-viewport {
+    overflow-y: auto;
+}
+
+.interactive-terminal ::deep .xterm-screen {
+    position: relative;
+}
+
+.interactive-terminal ::deep .xterm-rows {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+/* Scrollbar styling */
+.interactive-terminal ::deep .xterm-viewport::-webkit-scrollbar {
+    width: 10px;
+}
+
+.interactive-terminal ::deep .xterm-viewport::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.interactive-terminal ::deep .xterm-viewport::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+}
+
+.interactive-terminal ::deep .xterm-viewport::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Selection styling */
+.interactive-terminal ::deep .xterm-selection {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.interactive-terminal ::deep .xterm-selection div {
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.3);
+}

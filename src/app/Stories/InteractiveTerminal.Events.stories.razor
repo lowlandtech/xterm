@@ -1,0 +1,76 @@
+@attribute [Stories("Terminal/Events")]
+
+<Stories TComponent="InteractiveTerminal">
+    <Story Name="EventLogging">
+        <Description>
+            Demonstrates terminal events. Type commands and observe the event log below.
+        </Description>
+        <Template>
+            @{
+                var events = new List<string>();
+                void LogEvent(string message)
+                {
+                    events.Insert(0, $"[{DateTime.Now:HH:mm:ss}] {message}");
+                    if (events.Count > 20) events.RemoveAt(events.Count - 1);
+                }
+            }
+            <div style="display: flex; gap: 1rem; height: 500px;">
+                <div style="flex: 1;">
+                    <InteractiveTerminal
+                        @attributes="context.Args"
+                        OnInput="@(data => LogEvent($"Input: {data.Replace("\r", "\\r").Replace("\n", "\\n")}"))"
+                        OnOutput="@(data => LogEvent($"Output: {(data.Length > 50 ? data[..50] + "..." : data).Replace("\r", "\\r").Replace("\n", "\\n")}"))"
+                        OnError="@(data => LogEvent($"Error: {data}"))"
+                        OnProcessStarted="@(pid => LogEvent($"Process started: PID {pid}"))"
+                        OnProcessExited="@(code => LogEvent($"Process exited: Code {code}"))" />
+                </div>
+                <div style="width: 350px; background: #1e1e1e; color: #d4d4d4; padding: 1rem; border-radius: 0.5rem; overflow-y: auto; font-family: monospace; font-size: 12px;">
+                    <h4 style="margin: 0 0 0.5rem 0; color: #4fc3f7;">Event Log</h4>
+                    @foreach (var evt in events)
+                    {
+                        <div style="margin-bottom: 0.25rem; word-break: break-all;">@evt</div>
+                    }
+                    @if (events.Count == 0)
+                    {
+                        <div style="color: #666;">No events yet. Start typing in the terminal.</div>
+                    }
+                </div>
+            </div>
+        </Template>
+    </Story>
+
+    <Story Name="StateInspector">
+        <Description>
+            Shows the terminal's Redux-like state store. Watch state changes in real-time.
+        </Description>
+        <Template>
+            @{
+                InteractiveTerminal? terminal = null;
+            }
+            <div style="display: flex; gap: 1rem; height: 500px;">
+                <div style="flex: 1;">
+                    <InteractiveTerminal @ref="terminal" @attributes="context.Args" />
+                </div>
+                <div style="width: 300px; background: #1e1e1e; color: #d4d4d4; padding: 1rem; border-radius: 0.5rem; overflow-y: auto; font-family: monospace; font-size: 12px;">
+                    <h4 style="margin: 0 0 0.5rem 0; color: #4fc3f7;">Current State</h4>
+                    @if (terminal is not null)
+                    {
+                        var state = terminal.Store.State;
+                        <div><span style="color: #ce9178;">IsRunning:</span> @state.IsRunning</div>
+                        <div><span style="color: #ce9178;">ProcessId:</span> @(state.ProcessId?.ToString() ?? "null")</div>
+                        <div><span style="color: #ce9178;">HasExited:</span> @state.HasExited</div>
+                        <div><span style="color: #ce9178;">ExitCode:</span> @state.ExitCode</div>
+                        <div><span style="color: #ce9178;">Shell:</span> @(state.Shell ?? "null")</div>
+                        <div><span style="color: #ce9178;">Theme:</span> @state.Theme.Name</div>
+                        <div><span style="color: #ce9178;">OutputBuffer:</span> @state.OutputBuffer.Length chars</div>
+                        <div><span style="color: #ce9178;">ErrorBuffer:</span> @state.ErrorBuffer.Length chars</div>
+                        @if (!string.IsNullOrEmpty(state.LastError))
+                        {
+                            <div style="color: #f44336;"><span style="color: #ce9178;">LastError:</span> @state.LastError</div>
+                        }
+                    }
+                </div>
+            </div>
+        </Template>
+    </Story>
+</Stories>

@@ -1,0 +1,32 @@
+@inject NavigationManager NavigationManager
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LowlandTech.Xterm Stories</title>
+    <base href="@(new Uri(NavigationManager.BaseUri).AbsolutePath)" />
+    <ResourcePreloader />
+    <ImportMap />
+    <!-- Add CSS for stories iframe views here -->
+    <link rel="stylesheet" href="@Assets["app.css"]" />
+    <link rel="stylesheet" href="@Assets["LowlandTech.Sample.styles.css"]" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@xterm/xterm@@5.5.0/css/xterm.min.css" />
+    <HeadOutlet @rendermode="@InteractiveServer" />
+</head>
+
+<body>
+    <LowlandTech.Sample.Components.App @rendermode="@InteractiveServer" />
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">X</a>
+    </div>
+
+    <!-- Add JavaScript for stories iframe views here -->
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+
+</html>
