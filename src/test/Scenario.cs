@@ -1,29 +1,23 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-//using LowlandTech.Sample.State;
+using LowlandTech.Components.Xterm.State;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace LowlandTech.Components.Xterm.Tests;
 
-/// <summary>
-/// Shell-specific scenario base class.
-/// Provides AppStore and AppReducer for MainLayout state tests.
-/// </summary>
 public abstract class Scenario : LowlandTech.Core.Testing.Scenario
 {
     protected readonly ServiceProvider ServiceProvider;
-    // protected readonly AppStore Store;
-    // protected readonly AppReducer Reducer;
+    protected readonly TerminalStore Store;
 
     protected Scenario()
     {
         var services = new ServiceCollection();
         ServiceProvider = services.BuildServiceProvider();
-        // Store = new AppStore(ServiceProvider);
-        // Reducer = new AppReducer();
+        Store = new TerminalStore();
     }
 
     public override void Dispose()
     {
-        // Store.Dispose();
+        Store.Dispose();
         ServiceProvider.Dispose();
         base.Dispose();
     }
