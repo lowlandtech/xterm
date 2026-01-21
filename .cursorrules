@@ -1,0 +1,100 @@
+# GitHub Issue Completion Requirements
+
+## Definition of Done
+A GitHub issue is only considered **complete** when ALL of the following conditions are met:
+
+1. **Feature Files Exist**: Each User Story must have a `.feature` file in the `USXX.{StoryName}` folder that:
+   - Uses proper Gherkin syntax with `@USXX` tags
+   - Contains `@SCXX` tags for each scenario
+   - Contains `#UACXX` tags before each `Then` and `And` assertion
+   - References the SPEC ID in the test file traits
+
+2. **Tests Reference SPEC ID**: Scenario test files (`SCXX.{ScenarioName}.cs`) must exist with:
+   - `[Trait(Spec.SPEC, "XXXX")]` - Specification ID (without "SPEC" prefix)
+   - `[Trait(Spec.US, "XX")]` - User Story ID
+   - `[Trait(Spec.SC, "XX")]` - Scenario ID
+   - `[Trait(Spec.UAC, "XX")]` - User Acceptance Criterion ID on each Fact/Theory
+
+3. **Complete Coverage**: Every UAC in the `.feature` file must have a corresponding test method:
+   - Each `#UACXX` in the feature file = one `[Fact]` or `[Theory]` method
+   - UAC numbers in tests must match feature file exactly
+   - All scenarios in the feature file must be implemented (no partial implementation)
+   - DisplayName should match the Gherkin step: `[Fact(DisplayName = "Then the sidebar should be collapsed")]`
+
+4. **All Tests Pass**: All tests for the SPEC ID must pass:
+   - Run: `dotnet test --filter "SPEC=XXXX"`
+   - No failing tests
+   - No skipped tests (unless explicitly approved)
+
+## Example Structure
+
+```
+src/test/
+??? SPEC2050.MainLayout/
+    ??? US01.SidebarCollapse/
+        ??? US01.SidebarCollapse.feature     # Gherkin specification
+        ??? SC01.ToggleFromExpanded.cs       # Scenario test
+        ??? SC02.ToggleFromCollapsed.cs
+```
+
+### Feature File Example
+
+```gherkin
+# US01.SidebarCollapse.feature
+@US01
+Feature: US01 - Sidebar Collapse
+
+    @SC01
+    Scenario: Toggle sidebar from expanded to collapsed
+        Given the sidebar is expanded
+        When I dispatch a ToggleSidebar action
+        #UAC01
+        Then the sidebar should be collapsed
+        #UAC02
+        And the width should remain unchanged
+```
+
+### Test File Example
+
+```csharp
+[Trait(Spec.SPEC, "2050")]
+[Trait(Spec.US, "01")]
+[Trait(Spec.SC, "01")]
+public class SC01_ToggleFromExpanded : Scenario
+{
+    protected override void Given()
+    {
+        Store.State.IsSidebarCollapsed.ShouldBeFalse();
+    }
+
+    protected override async Task WhenAsync()
+    {
+        await Store.DispatchAsync(new ToggleSidebarAction());
+    }
+
+    [Fact(DisplayName = "Then the sidebar should be collapsed")]
+    [Trait(Spec.UAC, "01")]
+    public async Task UAC01_SidebarShouldBeCollapsed()
+    {
+        await ArrangeAndActAsync();
+        Store.State.IsSidebarCollapsed.ShouldBeTrue();
+    }
+
+    [Fact(DisplayName = "And the width should remain unchanged")]
+    [Trait(Spec.UAC, "02")]
+    public async Task UAC02_WidthShouldRemainUnchanged()
+    {
+        await ArrangeAndActAsync();
+        Store.State.SidebarWidth.ShouldBe(300);
+    }
+}
+```
+
+## Enforcement
+- Pull requests must not be approved until all conditions are met
+- Verify test coverage: `dotnet test --filter "SPEC=XXXX"`
+- Code reviews must confirm:
+  - All scenarios from feature file are implemented
+  - All UAC tags have corresponding test methods
+  - UAC numbering matches between .feature and .cs files
+  - All tests pass

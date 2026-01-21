@@ -1,0 +1,28 @@
+using Microsoft.AspNetCore.Components.Web;
+using LowlandTech.Components.Xterm.Components;
+
+namespace LowlandTech.Components.StoryBook;
+
+public class StoryBookApp
+{
+    private readonly StoryRegistry _storyRegistry;
+
+    public StoryBookApp(StoryRegistry storyRegistry)
+    {
+        _storyRegistry = storyRegistry;
+    }
+
+    public void Run(string[] args)
+    {
+        var builder = WebApplication.CreateBuilder(args);
+        builder.Services.AddRazorComponents();
+        builder.Services.AddSingleton(_storyRegistry);
+        
+        var app = builder.Build();
+        
+        app.UseStaticFiles();
+        app.MapRazorComponents<App>();
+
+        app.Run();
+    }
+}

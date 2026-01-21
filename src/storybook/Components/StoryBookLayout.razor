@@ -1,0 +1,53 @@
+@inject StoryRegistry StoryRegistry
+
+<div style="display: flex; height: 100vh; font-family: system-ui, -apple-system, sans-serif;">
+    @* Sidebar *@
+    <div style="width: 250px; background: #1a1a2a; color: #f5f5f5; padding: 1rem; overflow-y: auto;">
+        <h2 style="margin: 0 0 1rem 0; font-size: 1.25rem; color: #fff;">Stories</h2>
+        @foreach (var story in StoryRegistry.Stories)
+        {
+            <div style="padding: 0.5rem; margin-bottom: 0.25rem; border-radius: 4px; cursor: pointer; hover: background: #2a2a3a;"
+                    @onclick="@(() => SelectedStory = story)">
+                @if (SelectedStory == story)
+                {
+                    <div style="color: #7c3aed; font-weight: 500;">@story.Name</div>
+                }
+                else
+                {
+                    <div>@story.Name</div>
+                }
+            </div>
+        }
+    </div>
+
+    @* Content Area *@
+    <div style="flex: 1; background: #fafafa; padding: 2rem; overflow: auto;">
+        @if (SelectedStory != null)
+        {
+            <div style="color: #666; text-align: center; margin-top: 3rem;">
+                <h1 style="margin: 0; font-size: 2rem;">Welcome to StoryBook</h1>
+                <p style="font-size: 1.1rem; color: #888;">Select a story from the sidebar to view it</p>
+            </div>
+        }
+        else
+        {
+            <div>
+                <h1 style="margin: 0 0 1rem 0; font-size: 1.75rem; color: #1a1a2a;">@SelectedStory.Name</h1>
+                @if (!string.IsNullOrEmpty(SelectedStory.Description))
+                {
+                    <p style="margin: 0 0 1.5rem 0; color: #666; line-height: 1.6;">@SelectedStory.Description</p>
+                }
+                <div style="margin-top: 1.5rem; padding: 1.5rem; background: white; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                    @if (!string.IsNullOrEmpty(SelectedStory.ComponentTypeName))
+                    {
+                        <div style="color: #999; padding: 2rem; text-align: center;">Component type not specified</div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private Story? SelectedStory;
+}
