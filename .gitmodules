@@ -1,3 +1,9 @@
 [submodule "samples/xtermblazor"]
 	path = samples/xtermblazor
 	url = git@github.com:BattlefieldDuck/XtermBlazor.git
+[submodule "samples/cliwrap"]
+	path = samples/cliwrap
+	url = git@github.com:Tyrrrz/CliWrap.git
+[submodule "samples/blazingstory"]
+	path = samples/blazingstory
+	url = git@github.com:jsakamoto/BlazingStory.git
